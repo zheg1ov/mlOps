@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: config-demo, namespace: mlops-hw12}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: config-demo}
+  template:
+    metadata:
+      labels: {app: config-demo}
+    spec:
+      containers:
+        - name: demo
+          image: busybox:1.37.0
+          command: ["sh", "-c", "echo mode=$APP_MODE; echo token_length=${#API_TOKEN}; cat /config/message; sleep 3600"]
+          envFrom:
+            - configMapRef: {name: app-config}
+            - secretRef: {name: app-secret}
+          volumeMounts:
+            - {name: config, mountPath: /config, readOnly: true}
+          resources:
+            requests: {cpu: 5m, memory: 8Mi}
+            limits: {cpu: 50m, memory: 32Mi}
+      volumes:
+        - name: config
+          configMap: {name: app-config}
