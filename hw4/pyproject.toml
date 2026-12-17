@@ -1,0 +1,26 @@
+[project]
+name = "mlops-hw4-pytest"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["requests>=2.32"]
+
+[dependency-groups]
+dev = ["pytest>=9.0", "pytest-cov>=7.0", "ruff>=0.14"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers --strict-config"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["ml"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
