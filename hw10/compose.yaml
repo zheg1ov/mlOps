@@ -1,0 +1,16 @@
+services:
+  train:
+    build:
+      context: .
+      dockerfile: Dockerfile.train
+    volumes: ["models:/models"]
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      MODEL_PATH: /models/v1/model.joblib
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["models:/models:ro"]
+volumes:
+  models:
