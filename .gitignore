@@ -29,6 +29,10 @@ venv/
 env/
 ENV/
 .pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
 .mypy_cache/
 .ruff_cache/
 *.egg-info/
@@ -43,3 +47,15 @@ build/
 .cache/
 tmp/
 temp/
+
+# ===== Codex и исходные материалы занятий =====
+/.codex/
+/tasks/
+
+# ===== Учебные MLOps-артефакты =====
+.dvc-storage/
+mlruns/
+artifacts/
+models/
+*.onnx
+*.joblib
