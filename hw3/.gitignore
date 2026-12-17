@@ -1,0 +1,7 @@
+/data/raw.csv
+/data/clean.csv
+/data/train.csv
+/data/test.csv
+/model.json
+/metrics.json
+/profile/

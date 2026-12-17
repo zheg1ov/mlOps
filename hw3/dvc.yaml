@@ -1,0 +1,45 @@
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+      - data/raw.csv
+      - src/common.py
+      - src/prepare.py
+    params:
+      - params.json:
+          - prepare.min_value
+    outs:
+      - data/clean.csv
+
+  split:
+    cmd: python src/split.py
+    deps:
+      - data/clean.csv
+      - src/common.py
+      - src/split.py
+    params:
+      - params.json:
+          - split.test_ratio
+    outs:
+      - data/train.csv
+      - data/test.csv
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - data/train.csv
+      - src/common.py
+      - src/train.py
+    outs:
+      - model.json
+
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - data/test.csv
+      - model.json
+      - src/common.py
+      - src/evaluate.py
+    metrics:
+      - metrics.json:
+          cache: false
