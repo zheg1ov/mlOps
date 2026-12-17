@@ -1,0 +1,8 @@
+[project]
+name = "mlops-hw5-mlflow"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["mlflow>=3.0,<4", "scikit-learn>=1.5", "matplotlib>=3.9"]
+
+[dependency-groups]
+dev = ["ruff>=0.14"]
